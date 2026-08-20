@@ -55,7 +55,7 @@ var player_default = `<!doctype html>
 <button data-view="library">\u266B &nbsp;\u041C\u0443\u0437\u044B\u043A\u0430</button>
 <button data-view="account">\u25CF &nbsp;\u0410\u043A\u043A\u0430\u0443\u043D\u0442</button>
 <button data-view="setup">\u2699 &nbsp;\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430</button>
-<div class="status" style="padding:16px 12px">Staks \xD7 HackHub<br>v0.6.0</div>
+<div class="status" style="padding:16px 12px">Staks \xD7 HackHub<br>v0.6.1</div>
 </aside>
 <main class="content">
 <section id="view-search" class="view active"><h1>\u041F\u043E\u0438\u0441\u043A \u043C\u0443\u0437\u044B\u043A\u0438</h1><div class="sub">\u0418\u0449\u0438 \u0442\u0440\u0435\u043A\u0438 \u0432 YouTube Music. \u0412\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u0438\u0434\u0451\u0442 \u0432\u043D\u0443\u0442\u0440\u0438 HackHub.</div><form id="searchForm" class="searchbar"><input id="searchInput" placeholder="\u0422\u0440\u0435\u043A, \u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C, \u0430\u043B\u044C\u0431\u043E\u043C\u2026" autocomplete="off"><button id="searchButton" type="button" class="btn primary">\u041D\u0430\u0439\u0442\u0438</button></form><div id="searchStatus" class="status" style="margin-top:12px"></div><div id="searchResults" class="results"></div></section>

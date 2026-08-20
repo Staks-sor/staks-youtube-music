@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- Liked items are verified against YouTube Music metadata.
+- Shorts, podcasts, ordinary videos, and unplayable entries are excluded from every music collection.
+
 ## 0.6.0 — public release
 
 - Added automatic installers and uninstallers for macOS and Windows.

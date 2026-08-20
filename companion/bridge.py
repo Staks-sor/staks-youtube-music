@@ -21,7 +21,7 @@ from urllib.parse import unquote, urlparse
 import requests
 from ytmusicapi import YTMusic
 
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 HEARTBEAT_SECONDS = 0.75
 MAX_COMMAND_BYTES = 64 * 1024
 ALLOWED_BROWSER_ORIGINS = {"null", "file://"}
@@ -246,13 +246,10 @@ def run_liked() -> None:
         if p.returncode != 0:
             raise RuntimeError((p.stderr or p.stdout or "Could not read liked music").strip()[-1400:])
         data = json.loads(p.stdout)
-        tracks: list[dict[str, Any]] = []
-        for item in data.get("entries") or []:
-            if not isinstance(item, dict):
-                continue
-            track = normalize_track(item)
-            if track:
-                tracks.append(track)
+        entries = [item for item in (data.get("entries") or []) if isinstance(item, dict)]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            checked = [item for item in pool.map(validate_music_item, entries) if item]
+        tracks = unique_tracks(checked, limit=75)
         patch_state({"library": {"kind": "liked", "loading": False, "results": cache_thumbnails(tracks), "error": None}})
     except Exception as exc:
         patch_state({"library": {"kind": "liked", "loading": False, "results": [], "error": str(exc)}})
@@ -272,6 +269,30 @@ def unique_tracks(items: list[dict[str, Any]], limit: int = 40) -> list[dict[str
         if len(tracks) >= limit:
             break
     return tracks
+
+
+def validate_music_item(item: dict[str, Any]) -> dict[str, Any] | None:
+    video_id = str(item.get("videoId") or item.get("id") or "")
+    if not VIDEO_ID_RE.fullmatch(video_id):
+        return None
+    try:
+        song = YTMusic(language="ru").get_song(video_id)
+        details = song.get("videoDetails") or {}
+        video_type = details.get("musicVideoType")
+        if video_type not in {"MUSIC_VIDEO_TYPE_ATV", "MUSIC_VIDEO_TYPE_OMV"}:
+            return None
+        if (song.get("playabilityStatus") or {}).get("status") != "OK":
+            return None
+        checked = dict(item)
+        checked["videoType"] = video_type
+        checked["videoId"] = video_id
+        if not checked.get("title"):
+            checked["title"] = details.get("title")
+        if not checked.get("artists") and details.get("author"):
+            checked["artist"] = details["author"]
+        return checked
+    except Exception:
+        return None
 
 
 def release_tracks(release: dict[str, Any]) -> list[dict[str, Any]]:

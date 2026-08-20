@@ -8,7 +8,7 @@ try {
   console.log(`Hackhub: ${layout.gameDir}`);
   await copyMod(modDir);
   const patch = await patchArchive(layout);
-  const state = { version: "0.6.0", installedAt: new Date().toISOString(), ...patch };
+  const state = { version: "0.6.1", installedAt: new Date().toISOString(), ...patch };
   await fs.writeFile(path.join(modDir, "install-state.json"), JSON.stringify(state, null, 2), "utf8");
   console.log(patch.changed ? "Hackhub was patched successfully." : "Hackhub patch is already installed.");
   console.log("Installation complete. Start Hackhub from Steam.");

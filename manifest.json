@@ -1,7 +1,7 @@
 {
   "id": "staks-youtube-music",
   "name": "YouTube Music",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": "Staks",
   "description": "YouTube Music search, browser-session playback and in-game control for HackHub.",
   "apiVersion": 1,

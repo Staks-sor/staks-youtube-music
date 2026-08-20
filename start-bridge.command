@@ -29,7 +29,7 @@ mkdir -p bridge-data/cache bridge-data/thumbs
 
 echo
 echo "============================================================"
-echo " HackHub YouTube Music Bridge v0.6.0"
+echo " HackHub YouTube Music Bridge v0.6.1"
 echo "============================================================"
 echo "Browser: $BROWSER"
 echo "Local API: http://127.0.0.1:18741"

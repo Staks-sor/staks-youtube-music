@@ -1,6 +1,6 @@
 {
   "name": "hackhub-youtube-music",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "YouTube Music player for HackHub using a localhost companion bridge.",
   "author": "Stanislav Sorochenko (Staks-sor)",
