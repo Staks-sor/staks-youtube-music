@@ -21,7 +21,7 @@ from urllib.parse import unquote, urlparse
 import requests
 from ytmusicapi import YTMusic
 
-VERSION = "0.6.1"
+VERSION = "0.7.1"
 HEARTBEAT_SECONDS = 0.75
 MAX_COMMAND_BYTES = 64 * 1024
 ALLOWED_BROWSER_ORIGINS = {"null", "file://"}

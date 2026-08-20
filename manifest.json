@@ -1,9 +1,9 @@
 {
   "id": "staks-youtube-music",
   "name": "YouTube Music",
-  "version": "0.6.1",
+  "version": "0.7.1",
   "author": "Staks",
-  "description": "YouTube Music search, browser-session playback and in-game control for HackHub.",
+  "description": "Real YouTube Music search, Popular, New Releases and Liked Music inside Hackhub. One-time Bridge setup for macOS/Windows: github.com/Staks-sor/staks-youtube-music/releases/latest",
   "apiVersion": 1,
   "permissions": [],
   "cover": "./cover.png",

@@ -47,7 +47,7 @@ test("bridge permits the game origin and rejects arbitrary websites", async (t) 
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
   assert.equal(health?.status, 200);
-  assert.equal((await health.json()).version, "0.6.1");
+  assert.equal((await health.json()).version, "0.7.1");
 
   const allowed = await fetch(`${base}/command`, {
     method: "POST",

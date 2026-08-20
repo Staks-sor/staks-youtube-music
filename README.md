@@ -2,11 +2,23 @@
 
 Неофициальное приложение YouTube Music внутри Hackhub: поиск настоящих треков, популярная музыка, новинки, понравившиеся композиции, воспроизведение, пауза, перемотка и громкость.
 
-Версия: **0.6.1**. Поддерживаются **macOS** и **Windows**.
+Версия: **0.7.1**. Поддерживаются **macOS** и **Windows**.
 
 Автор: [Stanislav Sorochenko — Staks-sor](https://github.com/Staks-sor).
 
 Репозиторий: [github.com/Staks-sor/staks-youtube-music](https://github.com/Staks-sor/staks-youtube-music).
+
+## Установка через Steam Workshop
+
+1. В Hackhub откройте **Моды → Искать в Steam Workshop**, найдите **YouTube Music** и нажмите **Подписаться**.
+2. Полностью закройте Hackhub.
+3. Откройте папку подписанного мода в библиотеке Steam: `steamapps/workshop/content/2980270/<ID мода>`.
+4. На macOS запустите `install-macos.command`, на Windows — `install-windows.bat`.
+5. После сообщения `Installation complete` снова запустите Hackhub.
+
+Одноразовый установщик необходим: песочница модов Hackhub не может сама запустить локальный музыкальный Bridge или изменить сетевую политику Electron. После установки Bridge запускается вместе с игрой, а обновления интерфейса приходят через обычную подписку Steam.
+
+Если найти Workshop-папку неудобно, скачайте готовый ZIP со страницы [последнего релиза](https://github.com/Staks-sor/staks-youtube-music/releases/latest) и выполните те же действия.
 
 ## Что понадобится
 

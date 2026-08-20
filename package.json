@@ -1,6 +1,6 @@
 {
   "name": "hackhub-youtube-music",
-  "version": "0.6.1",
+  "version": "0.7.1",
   "private": true,
   "description": "YouTube Music player for HackHub using a localhost companion bridge.",
   "author": "Stanislav Sorochenko (Staks-sor)",
@@ -14,6 +14,7 @@
     "build": "node esbuild.config.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
+    "package:workshop": "node tools/build-workshop.mjs",
     "install:mod": "node tools/install.mjs",
     "uninstall:mod": "node tools/uninstall.mjs",
     "package:release": "node tools/package-release.mjs"
