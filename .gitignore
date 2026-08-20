@@ -3,6 +3,7 @@ node_modules/
 bridge-data/
 companion/__pycache__/
 release/
+dist/
 install-state.json
 .DS_Store
 ._*

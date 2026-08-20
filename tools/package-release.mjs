@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const releaseDir = path.join(root, "release");
-const name = "Hackhub-YouTube-Music-v0.6.1";
+const name = "Hackhub-YouTube-Music-v0.7.1";
 const archive = path.join(releaseDir, `${name}.zip`);
 const tempRoot = await fsp.mkdtemp(path.join(os.tmpdir(), "hackhub-ytmusic-release-"));
 const staging = path.join(tempRoot, name);
-const excluded = new Set([".git", ".ytmusic-bridge-venv", "bridge-data", "node_modules", "release", "__pycache__", ".DS_Store", "install-state.json"]);
+const excluded = new Set([".git", ".ytmusic-bridge-venv", "bridge-data", "dist", "node_modules", "release", "__pycache__", ".DS_Store", "install-state.json"]);
 
 await fsp.rm(releaseDir, { recursive: true, force: true });
 await fsp.mkdir(releaseDir, { recursive: true });

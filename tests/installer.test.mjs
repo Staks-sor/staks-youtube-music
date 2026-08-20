@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { BRIDGE_ORIGIN, PATCH_MARKER, patchMainSource } from "../tools/install-core.mjs";
+import { BRIDGE_ORIGIN, LEGACY_PATCH_MARKER, PATCH_MARKER, patchMainSource } from "../tools/install-core.mjs";
 
 const fixture = `function U2(e = {}) {
   const t = [
@@ -37,7 +37,14 @@ test("patch adds CSP access and cross-platform bridge autostart", () => {
   assert.ok(result.source.includes(BRIDGE_ORIGIN));
   assert.ok(result.source.includes('process.platform === "win32"'));
   assert.ok(result.source.includes('process.platform === "darwin"'));
+  assert.ok(result.source.includes('workshop", "content"'));
+  assert.ok(result.source.includes("hhYtManifest.id"));
+  assert.doesNotThrow(() => new Function(result.source));
   assert.ok(result.source.includes('call "${hhYtScript}"'));
+});
+
+test("legacy patches are not silently treated as current", () => {
+  assert.throws(() => patchMainSource(`${fixture}\n// ${LEGACY_PATCH_MARKER}\nconst hhYtStartScript = true;`), /upgraded from its backup/);
 });
 
 test("patch is idempotent", () => {

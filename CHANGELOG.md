@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.1
+
+- Fixed uninstall when the installer is launched directly from a Steam Workshop subscription.
+- Kept subscribed Workshop files under Steam control instead of deleting them locally.
+
+## 0.7.0
+
+- Added a clean, allowlisted Steam Workshop package.
+- Added Workshop-aware Bridge autostart without creating a duplicate local mod.
+- Added in-game and README setup instructions for Workshop users on macOS and Windows.
+- Kept Search, Popular, New Releases and Liked Music as separate real YouTube Music sources.
+
 ## 0.6.1
 
 - Liked items are verified against YouTube Music metadata.
