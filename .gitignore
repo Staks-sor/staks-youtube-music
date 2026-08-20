@@ -1,0 +1,9 @@
+node_modules/
+.ytmusic-bridge-venv/
+bridge-data/
+companion/__pycache__/
+release/
+install-state.json
+.DS_Store
+._*
+*.log

@@ -1,0 +1,27 @@
+{
+  "name": "hackhub-youtube-music",
+  "version": "0.6.0",
+  "private": true,
+  "description": "YouTube Music player for HackHub using a localhost companion bridge.",
+  "author": "Stanislav Sorochenko (Staks-sor)",
+  "homepage": "https://github.com/Staks-sor/staks-youtube-music#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Staks-sor/staks-youtube-music.git"
+  },
+  "bugs": "https://github.com/Staks-sor/staks-youtube-music/issues",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "install:mod": "node tools/install.mjs",
+    "uninstall:mod": "node tools/uninstall.mjs",
+    "package:release": "node tools/package-release.mjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "^3.4.1",
+    "@hotbunny/hackhub-content-sdk": "latest",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.8.0"
+  }
+}
